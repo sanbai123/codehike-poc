@@ -1,0 +1,15 @@
+name: PR Build
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '{"ok":true}' > canary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr-build
+          path: canary.json
